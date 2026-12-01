@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ぴっぴランチ ♡</title>
+<style>
+:root{--bg:#FFFCF2;--surface:#FFFFFF;--text:#35291E;--sub:#6E5F50;--blue:#FFF2CC;--accent:#F28A1E;--ink:#C45A00;--line:#FBEBC8;--danger:#B3261E;--gold:#FFB800;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#1F1810;--surface:#2A2118;--text:#F7EEDF;--sub:#BCAE9B;--blue:#3F2F18;--accent:#FF9A2E;--ink:#FFB766;--line:#3D3123;--danger:#FF8A80;--gold:#FFCB3D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic","Helvetica Neue",sans-serif;line-height:1.7;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 120px}
+header{padding:28px 4px 14px}
+.sp{display:inline-block;vertical-align:top;color:var(--gold);animation:tw 2.4s ease-in-out infinite}.sp.a{font-size:18px;margin-left:6px}.sp.b{font-size:11px;animation-delay:.8s}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.sp{animation:none}}
+.logo{display:inline-block;font-size:28px;font-weight:500;letter-spacing:.08em;margin:0;background:linear-gradient(90deg,#E8650A,#FFB800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin:2px 0 0;color:var(--sub);font-size:14px}
+h2{font-size:16px;margin:8px 4px 12px}
+[hidden]{display:none!important}
+.card{background:var(--surface);box-shadow:0 8px 22px rgba(255,170,40,.2);border-radius:12px;overflow:hidden;margin-bottom:22px;border:1px solid var(--line)}
+.photo{aspect-ratio:4/3;background:linear-gradient(135deg,var(--blue),var(--line));display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fav{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;color:var(--ink);cursor:pointer}
+.fav[aria-pressed="true"]{background:linear-gradient(135deg,#FF9A2E,#FFC93C);color:#fff}
+.body{padding:14px 18px 18px}
+.shop{font-size:19px;font-weight:700;margin:0}.menu{margin:2px 0 8px}
+.meta{font-size:13px;color:var(--sub);margin:0 0 12px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.btn{display:block;width:100%;min-height:50px;border-radius:10px;border:0;background:var(--blue);color:var(--ink);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn.main{background:linear-gradient(135deg,#FF9A2E,#FFC93C);color:#4A2A05;box-shadow:0 4px 14px rgba(255,170,40,.45)}
+.btn.del{background:none;color:var(--danger);border:1px solid var(--line)}
+.btn.sm{min-height:44px;width:auto;padding:0 14px;font-size:13px;display:inline-block;margin:4px 6px 0 0}
+.btn:disabled{opacity:.6}
+label{display:block;font-size:14px;margin:16px 4px 6px;font-weight:700}label small{font-weight:400;color:var(--sub)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:100px;resize:vertical}
+.rate{display:flex;gap:6px}.rate button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:22px;color:var(--sub);cursor:pointer}.rate button.on{background:var(--blue);color:var(--ink);border-color:var(--accent)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid div{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:28px}.grid img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--sub);font-family:inherit;font-size:14px;cursor:pointer}.chips button.on{background:var(--blue);color:var(--ink);border-color:var(--accent)}
+.empty{text-align:center;color:var(--sub);padding:40px 12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.row{display:flex;gap:12px;align-items:center;padding:10px;cursor:pointer;margin-bottom:12px}
+.code{font-size:22px;letter-spacing:.12em;font-weight:700;color:var(--ink);word-break:break-all}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav .in{display:flex;width:100%;max-width:520px}
+nav button{flex:1;min-height:60px;border:0;background:none;color:var(--sub);font-family:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}nav button span{font-size:22px;line-height:1}nav button.on{color:var(--ink);font-weight:700}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ov .in{max-width:520px;margin:0 auto;padding:12px 16px 40px}.ov .pics img{width:100%;border-radius:12px;margin-bottom:10px;display:block}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px}.dlg>div{background:var(--surface);border-radius:16px;padding:22px;max-width:340px;width:100%}.dlg .r{display:flex;gap:10px;margin-top:16px}
+#err{background:#FDE7E4;color:#8A1C14;border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:30}#toast.on{opacity:1}
+a.lk{display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border-radius:999px;background:var(--blue);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;margin:6px 8px 0 0}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 class="logo">ぴっぴランチ ♡</h1><span class="sp a" aria-hidden="true">✦</span><span class="sp b" aria-hidden="true">✦</span><p class="tag">おいしい時間を思い出に</p></header>
+  <div id="err" hidden></div>
+
+  <section id="v-home"><input type="search" id="q" placeholder="お店・メニュー・感想で探す" style="margin-bottom:16px"><h2>最新のランチ</h2><div id="feed"></div></section>
+
+  <section id="v-form" hidden>
+    <h2 id="f-h">ランチを記録する</h2>
+    <label>ランチの日付</label><input type="date" id="f-date">
+    <label>お店の名前</label><input id="f-shop" maxlength="60" list="shoplist" placeholder="例：カフェ・ミモザ"><datalist id="shoplist"></datalist>
+    <label>食べたメニュー</label><input id="f-menu" maxlength="80">
+    <label>写真 <small>（何枚でも）</small></label><input type="file" id="f-photo" accept="image/*" multiple>
+    <div class="thumbs" id="f-thumbs"></div>
+    <label>おすすめ度</label><div class="rate" id="f-rate"></div>
+    <label>金額 <small>（円・任意）</small></label><input id="f-price" type="number" inputmode="numeric" min="0">
+    <label>一緒に行った友達 <small>（任意）</small></label><input id="f-comp" maxlength="80">
+    <label>感想 <small>（任意）</small></label><textarea id="f-note"></textarea>
+    <div style="margin-top:18px"><button class="btn main" id="f-save" onclick="savePost()">保存する</button></div>
+  </section>
+
+  <section id="v-album" hidden>
+    <h2>アルバム</h2>
+    <div class="chips"><button id="c-all" class="on" onclick="chip('all')">すべて</button><button id="c-mon" onclick="chip('mon')">月別</button><button id="c-fav" onclick="chip('fav')">お気に入り</button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="v-shops" hidden><div id="shops"></div></section>
+  <section id="v-friends" hidden><div id="friends"></div></section>
+</div>
+
+<nav><div class="in">
+  <button data-v="home" class="on" onclick="show('home')"><span>⌂</span>ホーム</button>
+  <button data-v="form" onclick="show('form')"><span>＋</span>投稿</button>
+  <button data-v="album" onclick="show('album')"><span>▦</span>アルバム</button>
+  <button data-v="shops" onclick="show('shops')"><span>☕</span>お店</button>
+  <button data-v="friends" onclick="show('friends')"><span>♡</span>友達</button>
+</div></nav>
+<div class="ov" id="detail" hidden><div class="in" id="d-in"></div></div>
+<div class="dlg" id="dlg" hidden><div>
+  <p style="margin:0;font-weight:700">この記録を削除しますか？</p>
+  <p style="margin:6px 0 0;font-size:14px;color:var(--sub)">削除すると元に戻せません。</p>
+  <div class="r"><button class="btn" onclick="$('dlg').hidden=true">やめる</button><button class="btn main" id="d-yes" style="background:var(--danger);color:#fff;box-shadow:none" onclick="doDelete()">削除する</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+var SB_URL="https://bcidtjaynutqbwuoopig.supabase.co",SB_KEY="sb_publishable_dRUXFhfHtYH-MLYtm2MiiQ_Aj2PFVEb";
+var sb=supabase.createClient(SB_URL,SB_KEY);
+var S={user:null,prof:null,posts:[],names:{},favs:new Set(),shops:[],users:[],invites:[],view:"home",openId:null,editId:null,keep:[],add:[],del:[],rating:0,shopId:null,shopEdit:false,favOnly:false,monthly:false,auth:"login",code:"",lastCode:"",loaded:false};
+var tt,et;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function say(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(tt);tt=setTimeout(function(){e.className=""},2400)}
+function err(e){var m=e&&e.message?e.message:String(e);if(/Failed to fetch|NetworkError|Load failed/i.test(m))m="通信できませんでした。電波の状態を確かめて、もう一度お試しください。";var b=$("err");b.textContent=m;b.hidden=false;clearTimeout(et);et=setTimeout(function(){b.hidden=true},7000)}
+function fd(s){var p=s.split("-");return p[0]+"年"+Number(p[1])+"月"+Number(p[2])+"日"}
+function stars(n){return "★".repeat(n)+"☆".repeat(5-n)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function skey(s){return s.toLowerCase().replace(/[\s\u3000]/g,"")}
+function purl(p){return sb.storage.from("lunch-photos").getPublicUrl(p).data.publicUrl}
+function photos(p){return (p.post_photos||[]).slice().sort(function(a,b){return a.sort_order-b.sort_order})}
+function nick(id){return S.names[id]||"ゲスト"}
+function isAdmin(){return !!S.prof&&S.prof.role==="admin"&&!S.prof.suspended}
+function canPost(){return !!S.prof&&!S.prof.suspended&&(S.prof.role==="admin"||S.prof.can_post)}
+function canEdit(p){return (!!S.user&&p.author_id===S.user.id&&canPost())||isAdmin()}
+function okUrl(u){return /^https?:\/\//i.test(u||"")}
+function postById(id){return S.posts.filter(function(p){return p.id===id})[0]}
+
+async function refreshAuth(){
+  var s=await sb.auth.getSession();S.user=s.data.session?s.data.session.user:null;S.prof=null;
+  if(S.user){var p=await sb.from("profiles").select("*").eq("id",S.user.id).maybeSingle();S.prof=p.data;
+    if(S.prof&&S.prof.suspended){await sb.auth.signOut();S.user=null;S.prof=null;say("このアカウントは利用停止中です")}}
+  await loadData();if(isAdmin())loadAdmin();
+}
+async function loadData(){
+  var a=await sb.from("lunch_posts").select("*,shops(*),post_photos(*)").order("lunch_date",{ascending:false}).order("created_at",{ascending:false});
+  if(a.error){err(a.error);S.loaded=true;renderAll();return}
+  S.posts=a.data||[];
+  var b=await sb.from("public_profiles").select("id,nickname");S.names={};(b.data||[]).forEach(function(r){S.names[r.id]=r.nickname});
+  var c=await sb.from("shops").select("*").order("name");S.shops=c.data||[];
+  if(S.user){var d=await sb.from("post_favorites").select("post_id");S.favs=new Set((d.data||[]).map(function(r){return r.post_id}))}else S.favs=new Set();
+  S.loaded=true;renderAll();
+}
+async function loadAdmin(){
+  if(!isAdmin())return;
+  var u=await sb.from("profiles").select("*").order("created_at");var iv=await sb.from("invites").select("*").order("created_at",{ascending:false}).limit(20);
+  S.users=u.data||[];S.invites=iv.data||[];renderFriends();
+}
+
+function show(v){
+  if(v==="form"&&!canPost()){say(S.user?"投稿の権限がありません":"投稿にはログインが必要です（招待された友達だけ）");v="friends"}
+  S.view=v;["home","form","album","shops","friends"].forEach(function(k){$("v-"+k).hidden=(k!==v)});
+  document.querySelectorAll("nav [data-v]").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  if(v==="form")resetForm();if(v==="shops"){S.shopId=null;S.shopEdit=false}
+  renderAll();window.scrollTo(0,0);
+}
+function renderAll(){renderHome();renderAlbum();renderShops();renderFriends()}
+
+function cardHtml(p){
+  var ph=photos(p),f=S.favs.has(p.id),i=p.id;
+  return '<article class="card"><div class="photo" onclick="openDetail(\''+i+'\')">'+(ph[0]?'<img src="'+purl(ph[0].storage_path)+'" alt="" loading="lazy">':"🍽")+'<button class="fav" aria-label="お気に入り" aria-pressed="'+f+'" onclick="event.stopPropagation();toggleFav(\''+i+'\')">'+(f?"♥":"♡")+'</button></div><div class="body"><h3 class="shop">'+esc(p.shops.name)+'</h3><p class="menu">'+esc(p.menu)+'</p><p class="meta">'+(p.rating?'<span class="stars">'+stars(p.rating)+'</span><br>':"")+fd(p.lunch_date)+'　投稿：'+esc(nick(p.author_id))+'</p><button class="btn" onclick="openDetail(\''+i+'\')">詳しく見る</button></div></article>';
+}
+function renderHome(){
+  var f=$("feed");
+  if(!S.loaded){f.innerHTML='<div class="empty">読み込み中…</div>';return}
+  var q=($("q").value||"").trim().toLowerCase();
+  var list=S.posts.filter(function(p){return !q||(p.shops.name+" "+p.menu+" "+(p.note||"")+" "+(p.companions||"")).toLowerCase().indexOf(q)>-1});
+  if(!S.posts.length){f.innerHTML='<div class="empty">まだ記録がありません。'+(canPost()?'<br>最初のランチを投稿しましょう。':'')+'</div>';return}
+  f.innerHTML=list.length?list.map(cardHtml).join(""):'<div class="empty">見つかりませんでした</div>';
+}
+function chip(m){S.favOnly=(m==="fav");S.monthly=(m==="mon");renderAlbum()}
+function renderAlbum(){
+  $("c-all").className=(!S.favOnly&&!S.monthly)?"on":"";$("c-mon").className=S.monthly?"on":"";$("c-fav").className=S.favOnly?"on":"";
+  var g=$("grid");
+  if(S.favOnly&&!S.user){g.innerHTML='<div class="empty" style="grid-column:1/-1">ログインするとお気に入りが使えます</div>';return}
+  var list=S.posts.filter(function(p){return !S.favOnly||S.favs.has(p.id)});
+  if(!list.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">'+(S.favOnly?"お気に入りはまだありません":"写真はまだありません")+'</div>';return}
+  var h="",last="";
+  list.forEach(function(p){
+    if(S.monthly&&p.lunch_date.slice(0,7)!==last){last=p.lunch_date.slice(0,7);h+='<h2 style="grid-column:1/-1;margin:12px 4px 2px">'+last.slice(0,4)+"年"+Number(last.slice(5))+"月</h2>"}
+    var ph=photos(p);(ph.length?ph:[null]).forEach(function(x){h+='<div onclick="openDetail(\''+p.id+'\')">'+(x?'<img src="'+purl(x.storage_path)+'" alt="" loading="lazy">':"🍽")+'</div>'});
+  });
+  g.innerHTML=h;
+}
+async function toggleFav(id){
+  if(!S.user){say("ログインするとお気に入りに入れられます");return}
+  var on=S.favs.has(id);
+  var r=on?await sb.from("post_favorites").delete().eq("post_id",id).eq("user_id",S.user.id):await sb.from("post_favorites").insert({post_id:id,user_id:S.user.id});
+  if(r.error)return err(r.error);
+  if(on)S.favs.delete(id);else S.favs.add(id);renderAll();
+}
+
+function openDetail(id){
+  var p=postById(id);if(!p)return;S.openId=id;
+  var h='<button class="btn" style="margin-bottom:14px" onclick="$(\'detail\').hidden=true">← もどる</button><div class="pics">';
+  photos(p).forEach(function(x){h+='<img src="'+purl(x.storage_path)+'" alt="">'});
+  h+='</div><h2 style="font-size:22px;margin:8px 4px 0;cursor:pointer;color:var(--ink)" onclick="goShop(\''+p.shop_id+'\')">'+esc(p.shops.name)+'</h2><p style="margin:2px 4px 8px">'+esc(p.menu)+'</p><p class="meta" style="margin:0 4px 12px">'+(p.rating?'<span class="stars">'+stars(p.rating)+'</span><br>':"")+fd(p.lunch_date)+(p.price?"　"+Number(p.price).toLocaleString("ja-JP")+"円":"")+'<br>投稿：'+esc(nick(p.author_id))+(p.companions?"　一緒に："+esc(p.companions):"")+'</p>';
+  if(p.note)h+='<p style="margin:0 4px 20px;white-space:pre-wrap">'+esc(p.note)+'</p>';
+  if(canEdit(p))h+='<button class="btn" style="margin-bottom:10px" onclick="startEdit(\''+id+'\')">この記録を編集する</button><button class="btn del" onclick="$(\'dlg\').hidden=false">この記録を削除する</button>';
+  $("d-in").innerHTML=h;$("detail").hidden=false;$("detail").scrollTop=0;
+}
+async function doDelete(){
+  var p=postById(S.openId);if(!p)return;var b=$("d-yes");b.disabled=true;
+  var paths=photos(p).map(function(x){return x.storage_path});
+  if(paths.length)await sb.storage.from("lunch-photos").remove(paths);
+  var r=await sb.from("lunch_posts").delete().eq("id",p.id);b.disabled=false;
+  if(r.error)return err(r.error);
+  $("dlg").hidden=true;$("detail").hidden=true;await loadData();say("削除しました");
+}
+
+function resetForm(){
+  $("shoplist").innerHTML=S.shops.map(function(s){return '<option value="'+esc(s.name)+'">'}).join("");
+  $("f-date").value=today();["f-shop","f-menu","f-price","f-comp","f-note"].forEach(function(i){$(i).value=""});
+  $("f-photo").value="";S.keep=[];S.add=[];S.del=[];S.rating=0;S.editId=null;
+  $("f-h").textContent="ランチを記録する";$("f-save").textContent="保存する";$("f-save").disabled=false;drawThumbs();drawRate();
+}
+function startEdit(id){
+  var p=postById(id);if(!p)return;$("detail").hidden=true;show("form");S.editId=id;
+  $("f-h").textContent="記録を編集する";$("f-save").textContent="変更を保存する";
+  $("f-date").value=p.lunch_date;$("f-shop").value=p.shops.name;$("f-menu").value=p.menu;$("f-price").value=p.price||"";$("f-comp").value=p.companions||"";$("f-note").value=p.note||"";
+  S.keep=photos(p);S.rating=p.rating||0;drawThumbs();drawRate();
+}
+function drawRate(){
+  var r=$("f-rate");r.innerHTML="";
+  for(var i=1;i<=5;i++)(function(n){var b=document.createElement("button");b.type="button";b.textContent=n;b.className=n<=S.rating?"on":"";b.setAttribute("aria-label","星"+n);b.onclick=function(){S.rating=(S.rating===n?0:n);drawRate()};r.appendChild(b)})(i);
+}
+function drawThumbs(){
+  var t=$("f-thumbs");t.innerHTML="";
+  S.keep.forEach(function(x,i){var im=document.createElement("img");im.src=purl(x.storage_path);im.alt="";im.onclick=function(){S.del.push(S.keep.splice(i,1)[0]);drawThumbs()};t.appendChild(im)});
+  S.add.forEach(function(x,i){var im=document.createElement("img");im.src=x.url;im.alt="";im.onclick=function(){S.add.splice(i,1);drawThumbs()};t.appendChild(im)});
+  if(S.keep.length+S.add.length){var n=document.createElement("p");n.style.cssText="width:100%;margin:0;font-size:12px;color:var(--sub)";n.textContent="写真をタップすると外せます";t.appendChild(n)}
+}
+function shrink(file){
+  return new Promise(function(res){
+    var im=new Image(),u=URL.createObjectURL(file);
+    im.onload=function(){var m=1280,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b)},"image/jpeg",0.82)};
+    im.onerror=function(){res(null)};im.src=u;
+  });
+}
+$("f-photo").onchange=async function(){
+  var files=Array.prototype.slice.call(this.files);if(!files.length)return;say("写真を読み込み中…");
+  for(var i=0;i<files.length;i++){var b=await shrink(files[i]);if(b)S.add.push({blob:b,url:URL.createObjectURL(b)})}
+  this.value="";drawThumbs();
+};
+async function savePost(){
+  if(!canPost()){say("投稿の権限がありません");return}
+  var date=$("f-date").value,name=$("f-shop").value.trim(),menu=$("f-menu").value.trim();
+  if(!date||!name||!menu){err({message:"日付・お店の名前・メニューは必ず入力してください。"});return}
+  var btn=$("f-save");btn.disabled=true;btn.textContent="保存中…";
+  try{
+    var key=skey(name),shop=S.shops.filter(function(s){return s.name_key===key})[0];
+    if(!shop){var sr=await sb.from("shops").insert({name:name,created_by:S.user.id}).select().single();if(sr.error)throw sr.error;shop=sr.data}
+    var rec={shop_id:shop.id,lunch_date:date,menu:menu,rating:S.rating||null,price:$("f-price").value?Number($("f-price").value):null,companions:$("f-comp").value.trim()||null,note:$("f-note").value.trim()||null};
+    var id=S.editId;
+    if(id){var u=await sb.from("lunch_posts").update(rec).eq("id",id);if(u.error)throw u.error}
+    else{rec.author_id=S.user.id;var ir=await sb.from("lunch_posts").insert(rec).select("id").single();if(ir.error)throw ir.error;id=ir.data.id}
+    for(var i=0;i<S.del.length;i++){await sb.from("post_photos").delete().eq("id",S.del[i].id);await sb.storage.from("lunch-photos").remove([S.del[i].storage_path])}
+    for(var j=0;j<S.add.length;j++){
+      var path=S.user.id+"/"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+j)+".jpg";
+      var up=await sb.storage.from("lunch-photos").upload(path,S.add[j].blob,{contentType:"image/jpeg"});if(up.error)throw up.error;
+      var pr=await sb.from("post_photos").insert({post_id:id,storage_path:path,sort_order:S.keep.length+j});if(pr.error)throw pr.error;
+    }
+    var was=S.editId;await loadData();show("home");say(was?"変更を保存しました":"保存しました");
+  }catch(e){err(e);btn.disabled=false;btn.textContent=S.editId?"変更を保存する":"保存する"}
+}
+
+function goShop(id){$("detail").hidden=true;show("shops");S.shopId=id;renderShops();window.scrollTo(0,0)}
+function shopLinks(s,i){
+  var nm=s.name,gs=function(t){return "https://www.google.com/search?q="+encodeURIComponent(t)};
+  var q={map:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((nm+" "+(s.address||"")).trim()),tabelog:"https://tabelog.com/rst/rstsearch?sw="+encodeURIComponent(nm),web:gs(nm+" 公式サイト"),insta:gs(nm+" Instagram")};
+  return [["map_url","map","Googleマップ"],["tabelog_url","tabelog","食べログ・予約"],["web_url","web","公式サイト"],["insta_url","insta","Instagram"]].map(function(l){var own=okUrl(s[l[0]]);return '<a class="lk" href="'+esc(own?s[l[0]]:q[l[1]])+'" target="_blank" rel="noopener">'+l[2]+(own?"":"で探す")+'</a>'}).join("");
+}
+function renderShops(){
+  var box=$("shops"),s=S.shops.filter(function(x){return x.id===S.shopId})[0];
+  if(s){
+    var list=S.posts.filter(function(p){return p.shop_id===s.id}),h='<button class="btn" style="margin-bottom:14px" onclick="S.shopId=null;S.shopEdit=false;renderShops()">← お店の一覧</button><h2 style="font-size:22px;margin:0 4px 4px">'+esc(s.name)+'</h2><p class="meta" style="margin:0 4px 16px">'+list.length+'回のランチ</p>';
+    if(S.shopEdit&&canPost()){
+      h+='<div class="box">'+[["address","住所"],["tel","電話番号"],["hours","営業時間"],["web_url","公式サイトのURL"],["map_url","GoogleマップのURL"],["insta_url","InstagramのURL"],["tabelog_url","食べログ・予約サイトのURL"]].map(function(f){return '<label>'+f[1]+'</label><input data-f="'+f[0]+'" value="'+esc(s[f[0]]||"")+'" maxlength="300">'}).join("")+'<div style="margin-top:16px"><button class="btn main" onclick="saveShop()">お店の情報を保存する</button></div></div>';
+    }else{
+      h+='<div class="box">'+(s.address?'<p style="margin:0 0 4px">📍 '+esc(s.address)+'</p>':"")+(s.tel?'<p style="margin:0 0 4px">📞 '+esc(s.tel)+'</p>':"")+(s.hours?'<p style="margin:0 0 4px">🕐 '+esc(s.hours)+'</p>':"")+'<div>'+shopLinks(s)+'</div>'+(canPost()?'<button class="btn" style="margin-top:14px" onclick="S.shopEdit=true;renderShops()">お店の情報を編集する</button>':"")+'</div>';
+    }
+    h+=list.map(function(p){var ph=photos(p)[0];return '<div class="card row" onclick="openDetail(\''+p.id+'\')"><div style="width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none">'+(ph?'<img src="'+purl(ph.storage_path)+'" alt="" style="width:100%;height:100%;object-fit:cover">':"🍽")+'</div><div><div style="font-weight:700">'+esc(p.menu)+'</div><div class="meta" style="margin:0">'+fd(p.lunch_date)+(p.rating?'　<span class="stars">'+stars(p.rating)+'</span>':"")+'<br>投稿：'+esc(nick(p.author_id))+'</div></div></div>'}).join("");
+    box.innerHTML=h;return;
+  }
+  var cnt={};S.posts.forEach(function(p){cnt[p.shop_id]=(cnt[p.shop_id]||0)+1});
+  var arr=S.shops.filter(function(x){return cnt[x.id]}).sort(function(a,b){return cnt[b.id]-cnt[a.id]});
+  box.innerHTML='<h2>お店</h2>'+(arr.length?arr.map(function(x){return '<div class="card" style="padding:16px 18px;cursor:pointer;margin-bottom:12px" onclick="S.shopId=\''+x.id+'\';renderShops();window.scrollTo(0,0)"><h3 class="shop">'+esc(x.name)+'</h3><p class="meta" style="margin:2px 0 0">'+cnt[x.id]+'回</p></div>'}).join(""):'<div class="empty">記録されるとお店がここに並びます</div>');
+}
+async function saveShop(){
+  var o={};document.querySelectorAll("#shops [data-f]").forEach(function(x){o[x.dataset.f]=x.value.trim()||null});
+  var r=await sb.from("shops").update(o).eq("id",S.shopId);if(r.error)return err(r.error);
+  S.shopEdit=false;await loadData();say("お店の情報を保存しました");
+}
+
+function setAuth(m){S.auth=m;renderFriends()}
+function renderFriends(){
+  var b=$("friends");if(!b)return;
+  if(!S.user){
+    var su=S.auth==="signup";
+    b.innerHTML='<h2>友達のページ</h2><p style="margin:0 4px 14px;color:var(--sub);font-size:14px">ログインしなくても、みんなのランチは見られます。投稿できるのは、招待された友達だけです。</p><div class="chips"><button class="'+(su?"":"on")+'" onclick="setAuth(\'login\')">ログイン</button><button class="'+(su?"on":"")+'" onclick="setAuth(\'signup\')">招待コードで登録</button></div>'+
+    (su?'<label>ニックネーム <small>（みんなに表示されます）</small></label><input id="a-nick" maxlength="20"><label>招待コード</label><input id="a-code" value="'+esc(S.code)+'" autocapitalize="off" autocomplete="off">':"")+
+    '<label>メールアドレス <small>（公開されません）</small></label><input id="a-mail" type="email" autocomplete="email"><label>パスワード <small>（8文字以上）</small></label><input id="a-pass" type="password" autocomplete="'+(su?"new-password":"current-password")+'"><div style="margin-top:18px"><button class="btn main" onclick="doAuth()">'+(su?"登録する":"ログイン")+'</button></div>';
+    return;
+  }
+  var pr=S.prof||{},h='<h2>友達のページ</h2><div class="box"><p style="margin:0 0 4px;font-weight:700">'+esc(pr.nickname||"")+'</p><p class="meta" style="margin:0">'+(pr.role==="admin"?"管理者":(canPost()?"投稿できるメンバー":"閲覧のみ"))+'</p><label>ニックネームを変える</label><input id="p-nick" maxlength="20" value="'+esc(pr.nickname||"")+'"><div style="margin-top:12px"><button class="btn" onclick="saveNick()">ニックネームを保存</button></div><div style="margin-top:10px"><button class="btn del" onclick="doLogout()">ログアウト</button></div></div>';
+  if(isAdmin()){
+    h+='<h2>友達を招待する</h2><div class="box"><label style="margin-top:0">メモ <small>（誰に渡すか・任意）</small></label><input id="iv-note" maxlength="40"><div style="margin-top:12px"><button class="btn main" onclick="newInvite()">招待コードを作る</button></div>';
+    if(S.lastCode){var url=location.origin+location.pathname+"?invite="+S.lastCode;h+='<p style="margin:14px 0 4px;font-size:13px;color:var(--sub)">新しい招待コード（14日間有効・1回だけ使えます）</p><div class="code">'+esc(S.lastCode)+'</div><p style="margin:8px 0 0;font-size:13px;word-break:break-all">'+esc(url)+'</p><div style="margin-top:10px"><button class="btn sm" onclick="copyText(\''+url+'\')">招待のURLをコピー</button></div>'}
+    h+='</div>';
+    h+='<h2>招待の一覧</h2><div class="box">'+(S.invites.length?S.invites.map(function(v){var st=v.used_by?"使用済み":(v.expires_at&&new Date(v.expires_at)<new Date()?"期限切れ":"未使用");return '<p style="margin:0 0 6px;font-size:14px"><b>'+esc(v.code)+'</b>　'+st+(v.note?"　"+esc(v.note):"")+'</p>'}).join(""):'<span style="color:var(--sub)">まだありません</span>')+'</div>';
+    h+='<h2>メンバー</h2>'+S.users.map(function(u){var me=u.id===S.user.id;return '<div class="box"><p style="margin:0;font-weight:700">'+esc(u.nickname)+(u.role==="admin"?"（管理者）":"")+'</p><p class="meta" style="margin:0">'+(u.suspended?"利用停止中":(u.can_post?"投稿できる":"閲覧のみ"))+'</p>'+(me?"":'<button class="btn sm" onclick="setUser(\''+u.id+'\',\'can_post\','+(!u.can_post)+')">'+(u.can_post?"投稿権限を外す":"投稿権限を付ける")+'</button><button class="btn sm del" onclick="setUser(\''+u.id+'\',\'suspended\','+(!u.suspended)+')">'+(u.suspended?"利用を再開する":"利用を停止する")+'</button>')+'</div>'}).join("");
+  }
+  b.innerHTML=h;
+}
+async function doAuth(){
+  var mail=$("a-mail").value.trim(),pass=$("a-pass").value;
+  if(!mail||pass.length<8){err({message:"メールアドレスと、8文字以上のパスワードを入力してください。"});return}
+  if(S.auth==="login"){var r=await sb.auth.signInWithPassword({email:mail,password:pass});if(r.error){err({message:"メールアドレスかパスワードが違います。"});return}}
+  else{
+    var nk=$("a-nick").value.trim();if(!nk){err({message:"ニックネームを入力してください。"});return}
+    var s=await sb.auth.signUp({email:mail,password:pass,options:{data:{nickname:nk,invite_code:$("a-code").value.trim()}}});
+    if(s.error){err({message:/Database error/i.test(s.error.message)?"招待コードが正しくないか、期限切れです。":s.error.message});return}
+    if(!s.data.session){say("確認メールを送りました。メールのリンクを開いてからログインしてください");return}
+  }
+  S.code="";await refreshAuth();show("home");say("ようこそ！");
+}
+async function doLogout(){await sb.auth.signOut();S.users=[];S.invites=[];S.lastCode="";await refreshAuth();show("home");say("ログアウトしました")}
+async function saveNick(){var n=$("p-nick").value.trim();if(!n){err({message:"ニックネームを入力してください。"});return}var r=await sb.from("profiles").update({nickname:n}).eq("id",S.user.id);if(r.error)return err(r.error);await refreshAuth();say("保存しました")}
+async function newInvite(){var n=$("iv-note").value.trim(),r=await sb.rpc("create_invite",{p_note:n||null});if(r.error)return err(r.error);S.lastCode=r.data;await loadAdmin()}
+async function setUser(id,f,v){var o={};o[f]=v;var r=await sb.from("profiles").update(o).eq("id",id);if(r.error)return err(r.error);await loadAdmin();say("更新しました")}
+function copyText(t){try{navigator.clipboard.writeText(t).then(function(){say("コピーしました")},function(){say("コピーできませんでした")})}catch(e){say("コピーできませんでした")}}
+
+$("q").oninput=renderHome;
+(async function(){
+  var inv=new URLSearchParams(location.search).get("invite");
+  if(inv){S.auth="signup";S.code=inv}
+  await refreshAuth();if(inv&&!S.user)show("friends");
+})();
+</script>
+</body>
+</html>
