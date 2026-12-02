@@ -79,7 +79,7 @@ a.lk{display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border
 <div class="wrap">
   <header>
     <div class="hrow"><img class="mascot" id="hm" alt="ぴっぴ" onclick="openVideo()"><div><h1 class="logo">ぴっぴランチ ♡</h1><p class="tag">おいしい時間を思い出に</p></div><span class="sp a" aria-hidden="true">✦</span><span class="sp b" aria-hidden="true">✦</span></div>
-    <button class="btn sm" style="margin:12px 0 0" onclick="openVideo()">🎬 ぴっぴの動画を見る</button>
+    <button class="btn sm" id="vb" style="margin:12px 0 0" onclick="openVideo(0)"></button>
   </header>
   <div id="err" hidden></div>
 
@@ -119,9 +119,10 @@ a.lk{display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border
 <div class="ov" id="detail" hidden><div class="in" id="d-in"></div></div>
 <div class="ov" id="vid" hidden><div class="in">
   <button class="btn" style="margin-bottom:14px" onclick="closeVideo()">← もどる</button>
-  <h2 style="font-size:24px;margin:0 4px 12px">🎬 ぴっぴの動画</h2>
+  <h2 id="vt" style="font-size:24px;margin:0 4px 12px"></h2>
   <video id="vv" controls playsinline preload="none" style="width:100%;border-radius:12px;background:#000"></video>
   <p style="margin:12px 4px;color:var(--sub);font-size:16px">再生ボタンをタップしてください</p>
+  <div id="vl"></div>
 </div></div>
 <div class="dlg" id="dlg" hidden><div>
   <p style="margin:0;font-weight:700">この記録を削除しますか？</p>
@@ -151,7 +152,13 @@ function isAdmin(){return !!S.prof&&S.prof.role==="admin"&&!S.prof.suspended}
 function canPost(){return !!S.prof&&!S.prof.suspended&&(S.prof.role==="admin"||S.prof.can_post)}
 function canEdit(p){return (!!S.user&&p.author_id===S.user.id&&canPost())||isAdmin()}
 function okUrl(u){return /^https?:\/\//i.test(u||"")}
-function openVideo(){var v=$("vv");if(!v.getAttribute("src")){v.onerror=function(){say("動画のファイルが見つかりません")};v.poster=PIPPI;v.src="egao-no-maho.mp4"}$("vid").hidden=false;$("vid").scrollTop=0}
+var VIDEOS=[{t:"テーマソング「笑顔の魔法」",f:"egao-no-maho.mp4",i:"🎵"}];
+function openVideo(k){
+  k=k||0;var v=$("vv"),x=VIDEOS[k];$("vt").textContent=x.i+" "+x.t;
+  if(v.getAttribute("src")!==x.f){v.pause();v.onerror=function(){say("動画のファイルが見つかりません")};v.poster=PIPPI;v.src=x.f}
+  $("vl").innerHTML=VIDEOS.length>1?'<h2 style="margin-top:20px">ほかの動画・音楽</h2>'+VIDEOS.map(function(y,n){return n===k?"":'<button class="btn" style="margin-bottom:10px" onclick="openVideo('+n+')">'+y.i+' '+y.t+'</button>'}).join(""):"";
+  $("vid").hidden=false;$("vid").scrollTop=0;
+}
 function closeVideo(){var v=$("vv");v.pause();$("vid").hidden=true}
 function postById(id){return S.posts.filter(function(p){return p.id===id})[0]}
 
@@ -334,7 +341,7 @@ function renderShops(){
   }
   var cnt={};S.posts.forEach(function(p){cnt[p.shop_id]=(cnt[p.shop_id]||0)+1});
   var arr=S.shops.filter(function(x){return cnt[x.id]}).sort(function(a,b){return cnt[b.id]-cnt[a.id]});
-  box.innerHTML='<h2>お店</h2>'+(arr.length?arr.map(function(x){return '<div class="card" style="padding:16px 18px;cursor:pointer;margin-bottom:12px" onclick="S.shopId=\''+x.id+'\';renderShops();window.scrollTo(0,0)"><h3 class="shop">'+esc(x.name)+'</h3><p class="meta" style="margin:2px 0 0">'+cnt[x.id]+'回</p></div>'}).join(""):'<div class="empty">記録されるとお店がここに並びます</div>');
+  box.innerHTML='<h2>お店</h2><p style="margin:0 4px 14px;color:var(--sub)">お店をタップすると、地図・Instagram・食べログなどに飛べます。</p>'+(arr.length?arr.map(function(x){return '<div class="card" style="padding:16px 18px;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;gap:12px" onclick="S.shopId=\''+x.id+'\';renderShops();window.scrollTo(0,0)"><div style="flex:1;min-width:0"><h3 class="shop">'+esc(x.name)+'</h3><p class="meta" style="margin:2px 0 0">'+cnt[x.id]+'回のランチ</p><p class="meta" style="margin:2px 0 0;color:var(--ink);font-weight:700">タップして地図・Instagramへ</p></div><span style="font-size:36px;color:var(--ink);line-height:1" aria-hidden="true">›</span></div>'}).join(""):'<div class="empty">記録されるとお店がここに並びます</div>');
 }
 async function saveShop(){
   var o={};document.querySelectorAll("#shops [data-f]").forEach(function(x){o[x.dataset.f]=x.value.trim()||null});
@@ -380,7 +387,7 @@ async function newInvite(){var n=$("iv-note").value.trim(),r=await sb.rpc("creat
 async function setUser(id,f,v){var o={};o[f]=v;var r=await sb.from("profiles").update(o).eq("id",id);if(r.error)return err(r.error);await loadAdmin();say("更新しました")}
 function copyText(t){try{navigator.clipboard.writeText(t).then(function(){say("コピーしました")},function(){say("コピーできませんでした")})}catch(e){say("コピーできませんでした")}}
 
-$("hm").src=PIPPI;
+$("hm").src=PIPPI;$("vb").textContent=VIDEOS.length>1?"🎬 ぴっぴの動画・音楽":VIDEOS[0].i+" "+VIDEOS[0].t;
 $("q").oninput=renderHome;
 (async function(){
   var inv=new URLSearchParams(location.search).get("invite");
