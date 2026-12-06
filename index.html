@@ -216,7 +216,7 @@ function isAdmin(){return !!S.prof&&S.prof.role==="admin"&&!S.prof.suspended}
 function canPost(){return !!S.prof&&!S.prof.suspended&&(S.prof.role==="admin"||S.prof.can_post)}
 function canEdit(p){return (!!S.user&&p.author_id===S.user.id&&canPost())||isAdmin()}
 function okUrl(u){return /^https?:\/\//i.test(u||"")}
-var VIDEOS=[{t:"テーマソング「笑顔の魔法」",f:"egao-no-maho.mp4",i:"🎵"}];
+var VIDEOS=[{t:"テーマソング「笑顔の輪」",f:"egao-no-wa.mp4",i:"🎵"}];
 function openVideo(k){
   k=k||0;var v=$("vv"),x=VIDEOS[k];$("vt").textContent=x.i+" "+x.t;
   if(v.getAttribute("src")!==x.f){v.pause();v.onerror=function(){say("動画のファイルが見つかりません")};v.poster=PIPPI;v.src=x.f}
